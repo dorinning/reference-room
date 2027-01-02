@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko" class="app"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>레퍼런스룸 - 영상 제작자를 위한 레퍼런스</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3CclipPath%20id%3D%22rm%22%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%2230%22%20height%3D%2226%22%20rx%3D%228%22%2F%3E%3C%2FclipPath%3E%3Cg%20clip-path%3D%22url(%23rm)%22%3E%3Cpath%20fill%3D%22%238d9bff%22%20d%3D%22M0%202h32L22%2013H10z%22%2F%3E%3Cpath%20fill%3D%22%23f07aa8%22%20d%3D%22M32%202v28L22%2019v-6z%22%2F%3E%3Cpath%20fill%3D%22%23f2a541%22%20d%3D%22M32%2030H0l10-11h12z%22%2F%3E%3Cpath%20fill%3D%22%2335c5a0%22%20d%3D%22M0%2030V2l10%2011v6z%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%2216%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#E8ECFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><div>
+  <a class="brand" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="rm"><rect x="1" y="3" width="30" height="26" rx="8"/></clipPath><g clip-path="url(#rm)"><path fill="#8d9bff" d="M0 2h32L22 13H10z"/><path fill="#f07aa8" d="M32 2v28L22 19v-6z"/><path fill="#f2a541" d="M32 30H0l10-11h12z"/><path fill="#35c5a0" d="M0 30V2l10 11v6z"/></g><rect x="8" y="10" width="16" height="12" rx="4" fill="#fff"/></svg>레퍼런스룸</a>
+  <nav id="tabs" aria-label="메뉴"></nav>
+  <div id="who"></div>
+  <button id="add" class="primary" data-i="plus">영상 추가</button>
+</div></header>
+<div id="hero" hidden></div>
+<div id="seek"><label class="find" data-i="search"><input id="q" type="search" placeholder="어떤 영상을 찾으세요?" aria-label="영상 검색"></label></div>
+<nav id="bins" aria-label="주제" hidden></nav>
+<div class="wrap">
+  <main id="main">
+    <div class="bar" id="top" hidden><button id="back" type="button" aria-label="뒤로" data-i="back"></button><h1 id="heading"></h1><span id="count"></span><span id="side"></span></div>
+    <div id="platforms" class="platforms" hidden></div>
+    <div id="hash" role="group" aria-label="더 좁혀 보기" hidden></div>
+    <div id="list"><div class="grid ghosts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div id="status" hidden></div>
+  </main>
+  <main id="conti" hidden></main>
+</div>
+<dialog id="view" aria-label="영상 보기"></dialog>
+<dialog id="form" aria-labelledby="ft"><form method="dialog" novalidate>
+  <h2 id="ft">영상 추가</h2>
+  <label>영상 주소<input name="url" type="url" placeholder="유튜브, 비메오, 인스타그램 게시물이나 계정" autocomplete="off"></label>
+  <div id="preview" aria-live="polite"></div>
+  <label>제목<input name="title" maxlength="200" autocomplete="off"></label>
+  <label>제작사 또는 채널<input name="author" maxlength="100" autocomplete="off"></label>
+  <fieldset><legend>영상 유형</legend><div id="typepick"></div></fieldset>
+  <label>메모<textarea name="note" rows="3" placeholder="참고할 점: 조명, 컷 전환, 색감"></textarea></label>
+  <p id="err" role="alert"></p>
+  <div class="actions"><button type="button" id="cancel">취소</button><button class="primary" id="submit" type="submit" data-i="plus">영상 추가</button></div>
+</form></dialog>
+<dialog id="chans" aria-labelledby="ct"><div class="chans">
+  <h2 id="ct">채널 관리</h2>
+  <p>팔로우한 유튜브 채널을 6시간마다 확인해 새 영상을 넣습니다.</p>
+  <div class="row run"><span id="lastrun"></span><button id="run" class="plain" data-i="refresh">지금 갱신</button></div>
+  <form id="cform" novalidate>
+    <label>유튜브 채널 주소<input name="url" type="url" autocomplete="off" placeholder="채널이나 그 채널의 영상 링크"></label>
+    <label>기본 유형<select name="type"></select></label>
+    <label class="check"><input type="checkbox" name="strict" checked>제목에 영상 유형이 드러난 것만 가져오기</label>
+    <p id="cerr" role="alert"></p>
+    <button class="primary" type="submit" data-i="channel">채널 팔로우</button>
+  </form>
+  <div id="keys"></div>
+  <h3>팔로우한 채널</h3>
+  <ul id="clist"></ul>
+  <div class="actions"><button type="button" id="cclose">닫기</button></div>
+</div></dialog>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+<script type="module" src="/local.js"></script>
+<script type="module" src="/app.js"></script>
+</body></html>
